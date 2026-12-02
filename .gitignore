@@ -1,0 +1,24 @@
+# Só os arquivos revisados abaixo entram na árvore pública.
+*
+!/.gitignore
+!/LICENSE
+!/README.md
+!/docs/
+!/docs/arquitetura.md
+!/docs/cronologia.md
+!/docs/versoes.md
+!/docs/limitacoes.md
+!/docs/proveniencia.md
+!/firmware/
+!/firmware/15/
+!/firmware/16/
+!/firmware/18/
+!/firmware/*/master_client/
+!/firmware/*/master_client/master_client.ino
+!/firmware/*/slave_server/
+!/firmware/*/slave_server/slave_server.ino
+!/media/
+!/media/capa.webp
+!/media/reflexao-sobre-o-tunel.webp
+!/tests/
+!/tests/test_acervo.py
