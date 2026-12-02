@@ -6,13 +6,13 @@
 !/docs/
 !/docs/arquitetura.md
 !/docs/cronologia.md
-!/docs/versoes.md
+!/docs/comparacao-implementacoes.md
 !/docs/limitacoes.md
 !/docs/proveniencia.md
 !/firmware/
-!/firmware/15/
-!/firmware/16/
-!/firmware/18/
+!/firmware/encapsulamento-crc-diagnostico/
+!/firmware/recepcao-validacao-keepalive/
+!/firmware/keepalive-binario-crc/
 !/firmware/*/master_client/
 !/firmware/*/master_client/master_client.ino
 !/firmware/*/slave_server/
@@ -22,3 +22,5 @@
 !/media/reflexao-sobre-o-tunel.webp
 !/tests/
 !/tests/test_acervo.py
+!/tests/transporte/
+!/tests/transporte/tcpserver.py

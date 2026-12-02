@@ -7,13 +7,18 @@ from pathlib import Path
 ROOT = Path(__file__).resolve().parents[1]
 FIRMWARE = ROOT / "firmware"
 SIDES = ("master_client", "slave_server")
+IMPLEMENTACOES = (
+    "encapsulamento-crc-diagnostico",
+    "recepcao-validacao-keepalive",
+    "keepalive-binario-crc",
+)
 
 
 class AcervoTest(unittest.TestCase):
     def test_seis_sketches_com_nome_arduino(self):
         expected = {
-            FIRMWARE / version / side / f"{side}.ino"
-            for version in ("15", "16", "18")
+            FIRMWARE / implementacao / side / f"{side}.ino"
+            for implementacao in IMPLEMENTACOES
             for side in SIDES
         }
         self.assertEqual(set(FIRMWARE.rglob("*.ino")), expected)
@@ -45,6 +50,16 @@ class AcervoTest(unittest.TestCase):
     def test_sem_copias_dos_dados_privados(self):
         for pattern in ("*.csv", "*.zip", "*.pdf", "*.sk2", "site_private.h"):
             self.assertEqual(list(ROOT.rglob(pattern)), [])
+
+    def test_links_locais_da_documentacao(self):
+        for doc in [ROOT / "README.md", *(ROOT / "docs").glob("*.md")]:
+            for ref in re.findall(r"\]\(([^)]+)\)", doc.read_text(encoding="utf-8")):
+                if "://" in ref or ref.startswith("#"):
+                    continue
+                target = (doc.parent / ref.split("#", 1)[0]).resolve()
+                with self.subTest(doc=doc.name, ref=ref):
+                    self.assertTrue(target.is_relative_to(ROOT))
+                    self.assertTrue(target.exists())
 
 
 if __name__ == "__main__":
